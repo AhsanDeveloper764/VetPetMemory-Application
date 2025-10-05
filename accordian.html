@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Document</title>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#facc15',
+                        secondary: '#030712',
+                        orange: '#ea580c',
+                        yellow: '#f59e0b',
+                        imperialRed: '#ED2939',
+                        lightyellow: '#fbbf24',
+                        grey: '#222831'
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                        'serif': ['ui-serif', 'Georgia'],
+                        'mediv': ['MedievalSharp'],
+                        'sans': ['ui-sans-serif', 'system-ui'],
+                        'serif': ['ui-serif', 'Georgia'],
+                        'mono': ['ui-monospace', 'SFMono-Regular'],
+                        'display': ['Oswald'], 
+                        'body': ['"Open Sans"'],
+                    },
+                    container: {
+                        center: true,
+                        padding: '1rem',
+                        screens: {
+                            sm: '600px',
+                            md: '728px',
+                            lg: '984px',
+                            xl: '1240px',
+                            '2xl': '1150px'
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="flex justify-center items-center min-h-screen bg-gray-100">
+        <div class="w-full max-w-lg">
+          <!-- Accordion Item 1 -->
+          <div class="bg-white shadow-md rounded-md mb-4">
+            <button class="w-full text-left px-4 py-2 bg-gray-200 focus:outline-none focus:bg-gray-300 flex justify-between items-center accordion-toggle">
+              <h3 class="text-lg font-semibold">Accordion Title 1</h3>
+              <span class="text-2xl font-bold transition-all accordion-icon">+</span>
+            </button>
+            <div class="px-4 py-2 hidden">
+              <p class="text-gray-700">This is the content of accordion item 1.</p>
+            </div>
+          </div>
+      
+          <!-- Accordion Item 2 -->
+          <div class="bg-white shadow-md rounded-md mb-4">
+            <button class="w-full text-left px-4 py-2 bg-gray-200 focus:outline-none focus:bg-gray-300 flex justify-between items-center accordion-toggle">
+              <h3 class="text-lg font-semibold">Accordion Title 2</h3>
+              <span class="text-2xl font-bold transition-all accordion-icon">+</span>
+            </button>
+            <div class="px-4 py-2 hidden">
+              <p class="text-gray-700">This is the content of accordion item 2.</p>
+            </div>
+          </div>
+      
+          <!-- Accordion Item 3 -->
+          <div class="bg-white shadow-md rounded-md">
+            <button class="w-full text-left px-4 py-2 bg-gray-200 focus:outline-none focus:bg-gray-300 flex justify-between items-center accordion-toggle">
+              <h3 class="text-lg font-semibold">Accordion Title 3</h3>
+              <span class="text-2xl font-bold transition-all accordion-icon">+</span>
+            </button>
+            <div class="px-4 py-2 hidden">
+              <p class="text-gray-700">This is the content of accordion item 3.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <script>
+        // Select all toggle buttons
+        const accordionToggles = document.querySelectorAll('.accordion-toggle');
+        
+        accordionToggles.forEach(toggle => {
+          toggle.addEventListener('click', () => {
+            const content = toggle.nextElementSibling;
+            const icon = toggle.querySelector('.accordion-icon');
+            
+            // Toggle content visibility
+            content.classList.toggle('hidden');
+            
+            // Toggle between plus and minus
+            if (content.classList.contains('hidden')) {
+              icon.textContent = '+';
+            } else {
+              icon.textContent = '-';
+            }
+          });
+        });
+      </script>
+      
+</body>
+</html>
